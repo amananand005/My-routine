@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="A simple daily routine dashboard based on your personal schedule.">
+  <title>My Routine — Daily Rhythm</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="My Routine home"><span class="brand-mark">◷</span><span>my<span class="brand-accent">routine</span></span></a>
+      <div class="top-actions"><button class="install-button" id="installApp" type="button">Install app ↧</button><button class="icon-button" id="themeToggle" aria-label="Toggle appearance" title="Toggle appearance">◐</button></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="greeting">YOUR DAY, YOUR PACE</p>
+          <h1>Build your<br><span>daily rhythm.</span></h1>
+          <p class="hero-sub">Stay focused. Keep your promises to yourself. One block at a time.</p>
+          <div class="hero-meta"><span class="live-dot"></span><span id="liveLabel">Finding your current block…</span></div>
+        </div>
+        <div class="clock-card">
+          <div class="clock-label">LOCAL TIME</div>
+          <div class="clock" id="clock">--:--</div>
+          <div class="clock-date" id="dateText">Loading date</div>
+          <div class="day-track"><span id="dayTrackFill"></span></div>
+          <div class="track-labels"><span>12 AM</span><span>12 PM</span><span>12 AM</span></div>
+        </div>
+      </section>
+
+      <section class="install-card" id="installCard" aria-label="Install My Routine">
+        <div class="install-copy">
+          <span class="install-symbol" aria-hidden="true">↓</span>
+          <div><strong>Install My Routine</strong><p>Add it to your Home Screen for a full-screen app experience and offline access.</p></div>
+        </div>
+        <button class="install-button" id="installCardButton" type="button">Install app</button>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">YOUR 24-HOUR PLAN</p><h2>Today’s routine</h2></div>
+        <button class="text-button" id="resetProgress">Reset progress ↺</button>
+      </section>
+
+      <section class="current-card" id="currentCard">
+        <div class="current-icon" id="currentIcon">☀</div>
+        <div class="current-info"><span class="current-kicker">ACTIVE RIGHT NOW</span><h3 id="currentTitle">Your routine</h3><p id="currentTime">—</p></div>
+        <div class="current-badge">IN PROGRESS</div>
+      </section>
+
+      <section class="timeline" id="timeline" aria-label="Routine timeline">
+        <article class="routine-row" data-id="wake" data-start="18" data-end="18.25"><div class="time-column"><strong>06 PM</strong><span>6:00 PM</span></div><div class="timeline-line"><span class="timeline-dot"></span></div><div class="routine-content"><div class="routine-top"><span class="routine-icon">🌇</span><span class="duration">START</span></div><h3>Get up</h3><p>Wake up, freshen up and get ready for the evening.</p><button class="details-button" data-details="wake">View details <span>↗</span></button></div></article>
+        <article class="routine-row" data-id="homework" data-start="18.25" data-end="22"><div class="time-column"><strong>06–10 PM</strong><span>6 PM – 10 PM</span></div><div class="timeline-line"><span class="timeline-dot"></span></div><div class="routine-content"><div class="routine-top"><span class="routine-icon">📚</span><span class="duration">4 HOURS</span></div><h3>Home work + more</h3><p>Homework, learning and other important personal tasks.</p><button class="details-button" data-details="homework">View details <span>↗</span></button></div></article>
+        <article class="routine-row" data-id="work" data-start="22" data-end="34"><div class="time-column"><strong>10 PM–10 AM</strong><span>10 PM – 10 AM</span></div><div class="timeline-line"><span class="timeline-dot"></span></div><div class="routine-content"><div class="routine-top"><span class="routine-icon">💻</span><span class="duration">12 HOURS</span></div><h3>Work hard</h3><p>Focused work, practice and building your skills.</p><button class="details-button" data-details="work">View details <span>↗</span></button></div></article>
+        <article class="routine-row" data-id="sleep" data-start="34" data-end="42"><div class="time-column"><strong>10 AM–06 PM</strong><span>10 AM – 6 PM</span></div><div class="timeline-line"><span class="timeline-dot"></span></div><div class="routine-content"><div class="routine-top"><span class="routine-icon">🌙</span><span class="duration">8 HOURS</span></div><h3>Sleep</h3><p>Rest and recharge for your next routine cycle.</p><button class="details-button" data-details="sleep">View details <span>↗</span></button></div></article>
+      </section>
+
+      <section class="progress-section">
+        <div class="section-heading"><div><p class="eyebrow">SMALL STEPS COUNT</p><h2>Daily practice</h2></div><span class="progress-number" id="progressNumber">0%</span></div>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p class="progress-caption" id="progressCaption">Mark a practice as complete to track your progress.</p>
+        <div class="practice-list" id="practiceList">
+          <label class="practice-item"><input type="checkbox" data-practice="1"><span class="checkmark"></span><span><strong>Home work + more</strong><small>Practice daily · 1 hr</small></span></label>
+          <label class="practice-item"><input type="checkbox" data-practice="2"><span class="checkmark"></span><span><strong>Work hard</strong><small>Practice daily · 1 hr</small></span></label>
+          <label class="practice-item"><input type="checkbox" data-practice="3"><span class="checkmark"></span><span><strong>Skill building</strong><small>Practice daily · 1 hr</small></span></label>
+          <label class="practice-item"><input type="checkbox" data-practice="4"><span class="checkmark"></span><span><strong>Sleep on time</strong><small>Protect your rest</small></span></label>
+        </div>
+      </section>
+
+      <footer><div class="footer-star">✦</div><p>Stay focused <span>•</span> Be productive <span>•</span> Live better</p><small>MY ROUTINE · MADE FOR YOUR DAILY RHYTHM</small></footer>
+    </main>
+  </div>
+
+  <dialog id="detailsDialog" class="details-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><div class="dialog-icon" id="dialogIcon">📚</div><p class="eyebrow">ROUTINE DETAILS</p><h2 id="dialogTitle">Activity</h2><p class="dialog-time" id="dialogTime">Time</p><p id="dialogDescription"></p><div class="dialog-tip"><strong>Reminder</strong><span id="dialogTip">Show up and do your best.</span></div><button class="primary-button" id="dialogDone">Got it</button></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
